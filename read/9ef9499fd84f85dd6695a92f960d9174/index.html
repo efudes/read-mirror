@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, nosnippet, noarchive, noimageindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+    <title>efudes</title>
+  <style>:root {
+  color-scheme: dark;
+  --ink: #0e0b0f;
+  --soot: #121015;
+  --surface: #171218;
+  --surface-raised: #211820;
+  --paper: #e8e0df;
+  --paper-bright: #fff8f3;
+  --muted-light: #bfb2b6;
+  --muted: #958990;
+  --amber: #d2a5a7;
+  --amber-dim: #d2a5a714;
+  --signal: #b64052;
+  --signal-hot: #e04c59;
+  --bruise: #3a1727;
+  --burgundy: #853142;
+  --line: #e8e0df1a;
+  --line-strong: #e8e0df3d;
+  --page-width: 78rem;
+  --reading-width: 40rem;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--font-serif);
+  font-synthesis: none;
+  background: var(--ink);
+  color: var(--paper);
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background: var(--ink);
+}
+body {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow-x: clip;
+  background:
+    linear-gradient(90deg, transparent 0 49.93%, #ffffff05 49.97% 50.03%, transparent 50.07%),
+    var(--ink);
+}
+body::before {
+  content: '';
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  opacity: 0.022;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+img,
+picture,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+::selection {
+  background: var(--amber);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 4px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 520;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  text-underline-offset: 0.2em;
+}
+.eyebrow {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  color: var(--muted-light);
+  font: 700 0.62rem/1.4 var(--font-sans);
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+.skip-link {
+  position: fixed;
+  z-index: 999;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.7rem 1rem;
+  background: var(--amber);
+  color: var(--ink);
+  transform: translateY(-160%);
+}
+.skip-link:focus {
+  transform: none;
+}
+.shell {
+  width: min(100% - clamp(2rem, 7vw, 7rem), var(--page-width));
+  margin-inline: auto;
+}
+.section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 6vw, 4.5rem);
+}
+.section-heading h2 {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(2.7rem, 6vw, 5.2rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+.section-heading > p {
+  max-width: 27rem;
+  color: var(--muted-light);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 650px) {
+  .section-heading {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .section-heading p:last-child {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+  .brand {
+    display: inline-flex;
+    gap: 0.72rem;
+    align-items: center;
+    width: fit-content;
+    color: var(--paper);
+    text-decoration: none;
+  }
+  .brand__mark {
+    width: 1.7rem;
+    height: 1.7rem;
+    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .brand__word {
+    font: 520 1.55rem/1 var(--font-serif);
+    letter-spacing: -0.045em;
+  }
+  .brand__stop {
+    color: var(--signal);
+  }
+  .brand:hover .brand__mark,
+  .brand:focus-visible .brand__mark {
+    transform: translateX(0.14rem);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brand__mark {
+      transition: none;
+    }
+  }
+
+  main {
+    max-width: 44rem;
+    padding-block: 4rem;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    margin: 3rem 0 1rem;
+    font-size: clamp(2rem, 6vw, 4rem);
+    line-height: 1.1;
+  }
+  p {
+    color: var(--muted-light);
+  }
+  .original {
+    white-space: pre-wrap;
+    margin-top: 3rem;
+    font-size: 1.2rem;
+    line-height: 1.75;
+  }
+</style></head>
+  <body>
+    <main class="shell" data-nosnippet data-pagefind-ignore>
+      <a class="brand" href="https://efudes.pages.dev/uk/" aria-label="efudes — головна"><img class="brand__mark" alt="" width="32" height="32" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%0A%20%20%3Cpath%20d%3D%22M10%2054V10H29%22%20stroke%3D%22%23e8e0df%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22square%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M54%2010V54H35%22%20stroke%3D%22%23e8e0df%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22square%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M20%2032H28M36%2032H44%22%20stroke%3D%22%23b64052%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22square%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M29%2018L35%2046%22%20stroke%3D%22%23e8e0df%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22square%22%2F%3E%0A%3C%2Fsvg%3E%0A"><span class="brand__word">efudes<span class="brand__stop" aria-hidden="true">.</span></span></a>
+      <h1>78y-7u</h1>
+      <p>16 ноября 401</p>
+      <div class="original">И кому теперь это всё происходит?
+
+Вель встретил Рин в метро. Она ехала домой с работы, он же по каким-то своим делам.
+
+— Ты чего такая довольная?
+
+— Купила себе пальто.
+
+— Покажи.
+
+— На мне, идиот.
+
+— А.
+
+Рин засмеялась. Пальто действительно было красивым. Вель подумал, что ей, вероятно, хотелось услышать об этом от кого-нибудь ещё до того, как они встретились.
+
+— Знаешь, — сказала она, — мне иногда хочется иметь человека, которому можно позвонить исключительно для того, чтобы сообщить о покупке пальто.
+
+— Позвони мне?
+
+— Да я не в буквальном смысле.
+
+— А в каком?
+
+Рин задумалась.
+
+— Мне хочется, чтобы подобные обстоятельства имели значение не только для меня. Совершенно необязательно, что оно большое. Вот купила я пальто. Ну и пусть где-нибудь в Кёрте существует человек, у которого в связи с этим возникла какая-нибудь мысль.
+
+— У меня возникла.
+
+— Какая?
+
+— Наверняка дорогое.
+
+— Мудак..
+
+Поезд остановился. Вошли люди, стало несколько теснее.
+
+— А вообще, Вель, ты ведь замечал, что с некоторыми людьми после прекращения общения исчезает целый пласт твоей личности? Не потому, что ты меняешься. Просто больше некому задавать тебе определённые вопросы.
+
+— Например?
+
+— Например, перестала ли я бояться собак. Никто из моих нынешних знакомых не знает, что я когда-то их боялась. А ведь для меня это было целое достижение.
+
+— Перестала?
+
+— Почти.
+
+— Молодец.
+
+Рин отвернулась к окну. В тёмном стекле отражались пассажиры.
+
+Ей было несколько неловко оттого, насколько приятным оказалось это совершенно непримечательное "молодец", произнесённое человеком, не имевшим никакого отношения к её детству.
+
+На следующей станции Велю нужно было выходить.
+
+— Рин.
+
+— М?
+
+— Пальто тебе идёт.
+
+— Знаю.
+
+Дома она обнаружила в кармане пальто запасную пуговицу. Положила её в ящик с остальными пуговицами, происхождение которых уже не могла вспомнить.
+
+Время спустя, вбив в поиске адресата, пальцы отбарабанили:
+
+"Кстати, я теперь ещё и готовить умею".</div>
+    </main>
+  </body>
+</html>
